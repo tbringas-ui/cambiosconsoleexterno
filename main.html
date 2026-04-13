@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>console.nippy.la — Cambios para el equipo de tecnología</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --blue: #3b82f6;
+  --blue-light: #eff6ff;
+  --blue-border: rgba(59,130,246,0.18);
+  --black: #0f172a;
+  --gray: #64748b;
+  --gray-light: #94a3b8;
+  --border: #e2e8f0;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --green: #16a34a;
+  --red: #dc2626;
+  --amber: #d97706;
+  --font: 'Figtree', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--bg); color: var(--black); line-height: 1.6; }
+
+.page { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+
+/* ── SIDEBAR ── */
+.sidebar { background: var(--white); border-right: 1px solid var(--border); padding: 28px 20px; position: sticky; top: 0; height: 100vh; overflow-y: auto; flex-shrink: 0; display: flex; flex-direction: column; }
+.sidebar-logo { font-size: 16px; font-weight: 800; font-style: italic; color: var(--black); letter-spacing: -0.02em; margin-bottom: 2px; }
+.sidebar-product { font-size: 11px; font-weight: 600; color: var(--blue); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.nav-group { margin-bottom: 20px; }
+.nav-group-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-light); margin-bottom: 8px; padding-left: 2px; }
+.nav-item { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 7px; font-size: 13px; font-weight: 400; color: var(--gray); text-decoration: none; margin-bottom: 2px; cursor: pointer; transition: all 0.15s; }
+.nav-item:hover { background: var(--bg); color: var(--black); }
+.nav-item.active { background: var(--blue-light); color: var(--blue); font-weight: 500; }
+.nav-num { font-size: 10px; font-weight: 600; color: var(--gray-light); width: 18px; flex-shrink: 0; font-family: var(--mono); }
+.nav-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.dot-high { background: #ef4444; }
+.dot-med  { background: #f59e0b; }
+.dot-low  { background: #22c55e; }
+.dot-ux   { background: #8b5cf6; }
+.sidebar-legend { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.legend-title { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-light); margin-bottom: 8px; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--gray); margin-bottom: 5px; }
+.sidebar-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); font-size: 11px; color: var(--gray-light); line-height: 1.5; }
+
+/* ── MAIN ── */
+.main { padding: 40px 48px 80px; max-width: 920px; }
+
+.doc-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.ey-d { display: inline-block; width: 16px; height: 1px; background: currentColor; opacity: 0.5; }
+.doc-title { font-size: 36px; font-weight: 300; letter-spacing: -0.025em; color: var(--black); line-height: 1.15; margin-bottom: 10px; }
+.doc-title em { font-style: italic; color: var(--blue); }
+.doc-desc { font-size: 15px; font-weight: 400; color: var(--gray); line-height: 1.65; max-width: 600px; margin-bottom: 24px; }
+.doc-meta { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; }
+.meta-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gray-light); }
+.meta-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+/* ── CONTEXT BOX ── */
+.context-box { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 32px; }
+.context-title { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-light); margin-bottom: 14px; }
+.context-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.context-item { }
+.context-label { font-size: 11px; font-weight: 600; color: var(--gray-light); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+.context-val { font-size: 13px; font-weight: 400; color: var(--black); line-height: 1.5; }
+
+/* ── SUMMARY ── */
+.summary-box { background: var(--blue-light); border: 1px solid var(--blue-border); border-radius: 14px; padding: 20px 24px; margin-bottom: 40px; }
+.summary-title { font-size: 12px; font-weight: 600; color: #1e40af; margin-bottom: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+.summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.summary-stat { background: white; border-radius: 9px; padding: 12px 14px; border: 1px solid var(--blue-border); }
+.stat-num { font-size: 26px; font-weight: 300; color: var(--blue); letter-spacing: -0.02em; }
+.stat-lbl { font-size: 11px; font-weight: 400; color: var(--gray); margin-top: 2px; }
+
+/* ── SECTION ── */
+.section { margin-bottom: 52px; scroll-margin-top: 24px; }
+.section-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.section-num { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--gray-light); margin-top: 3px; flex-shrink: 0; }
+.section-info { flex: 1; }
+.section-title { font-size: 19px; font-weight: 500; letter-spacing: -0.015em; color: var(--black); margin-bottom: 4px; }
+.section-desc { font-size: 14px; font-weight: 400; color: var(--gray); line-height: 1.55; }
+.section-badges { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+/* ── BADGES ── */
+.badge { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 5px; white-space: nowrap; }
+.badge-high   { background: #fee2e2; color: #991b1b; }
+.badge-med    { background: #fef3c7; color: #92400e; }
+.badge-low    { background: #f0fdf4; color: #166534; }
+.badge-ux     { background: #f3e8ff; color: #6b21a8; }
+.badge-system { background: var(--blue-light); color: #1e40af; }
+.badge-copy   { background: #fdf4ff; color: #86198f; }
+
+/* ── CHANGE TABLE ── */
+.change-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; font-size: 13px; }
+.change-table th { background: var(--bg); padding: 9px 14px; text-align: left; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-light); border-bottom: 1px solid var(--border); }
+.change-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); color: var(--black); vertical-align: top; line-height: 1.5; }
+.change-table tr:last-child td { border-bottom: none; }
+.change-table tr:hover td { background: #f9fafb; }
+.td-element { font-weight: 500; color: var(--black); }
+.td-before { color: var(--red); font-size: 12px; }
+.td-after  { color: var(--green); font-size: 12px; font-weight: 500; }
+.td-note   { color: var(--gray); font-size: 12px; }
+.mono { font-family: var(--mono); font-size: 11px; color: var(--blue); }
+.mono-red { font-family: var(--mono); font-size: 11px; color: var(--red); }
+
+/* ── SPEC BLOCK ── */
+.spec-block { background: #0f172a; border-radius: 10px; overflow: hidden; margin-top: 12px; margin-bottom: 4px; }
+.spec-header { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.spec-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #60a5fa; display: flex; align-items: center; gap: 7px; }
+.spec-icon { width: 16px; height: 16px; background: #1e40af; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 9px; color: white; font-weight: 700; flex-shrink: 0; }
+.copy-btn { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: var(--font); transition: all 0.15s; }
+.copy-btn:hover { background: rgba(255,255,255,0.12); color: white; }
+.copy-btn.copied { color: #4ade80; border-color: rgba(74,222,128,0.3); }
+.spec-text { padding: 14px 16px; font-family: var(--mono); font-size: 12px; color: #e2e8f0; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
+.spec-text .comment { color: #475569; }
+.spec-text .key { color: #93c5fd; }
+.spec-text .val { color: #86efac; }
+.spec-text .warn { color: #fbbf24; }
+
+/* ── NOTE CARD ── */
+.note-card { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; display: flex; gap: 10px; }
+.note-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.note-text { font-size: 13px; color: #78350f; line-height: 1.55; }
+.note-text strong { font-weight: 600; }
+
+.proposal-card { background: var(--blue-light); border: 1px solid var(--blue-border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; display: flex; gap: 10px; }
+.proposal-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.proposal-text { font-size: 13px; color: #1e3a8a; line-height: 1.55; }
+.proposal-text strong { font-weight: 600; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border); margin: 36px 0; }
+
+/* ── VISUAL PREVIEW ── */
+.preview-wrap {
+  margin-top: 14px; margin-bottom: 4px;
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+}
+.preview-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 14px; background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.preview-header-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--gray-light);
+}
+.preview-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+}
+.preview-side {
+  padding: 28px 28px; position: relative;
+}
+.preview-side + .preview-side {
+  border-left: 1px solid var(--border);
+}
+.preview-tag {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; position: absolute; top: 12px; left: 14px;
+  padding: 2px 8px; border-radius: 4px;
+}
+.preview-tag-before { background: #fee2e2; color: #991b1b; }
+.preview-tag-after  { background: #f0fdf4; color: #166534; }
+
+/* dark preview sides */
+.preview-dark { background: #0a0a0a; }
+.preview-light { background: #ffffff; }
+
+/* ── PRIORITY TABLE ── */
+.priority-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 13px; margin-bottom: 20px; }
+.priority-table th { background: var(--bg); padding: 9px 14px; text-align: left; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-light); border-bottom: 1px solid var(--border); }
+.priority-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.priority-table tr:last-child td { border-bottom: none; }
+.priority-table tr:hover td { background: #f9fafb; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar">
+  <div class="sidebar-logo">Nippy ▷</div>
+  <div class="sidebar-product">Console externo</div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Secciones</div>
+    <a class="nav-item active" href="#navbar"><div class="nav-dot dot-high"></div>Navbar</a>
+    <a class="nav-item" href="#hero"><div class="nav-dot dot-high"></div>Hero</a>
+    <a class="nav-item" href="#metricas"><div class="nav-dot dot-high"></div>Métricas 2B / 30M</a>
+    <a class="nav-item" href="#cuatro-mundos"><div class="nav-dot dot-high"></div>Cuatro mundos</a>
+    <a class="nav-item" href="#como-funciona"><div class="nav-dot dot-med"></div>Cómo funciona</a>
+    <a class="nav-item" href="#modulos"><div class="nav-dot dot-high"></div>Módulos</a>
+    <a class="nav-item" href="#producto"><div class="nav-dot dot-med"></div>El producto</a>
+    <a class="nav-item" href="#cta"><div class="nav-dot dot-med"></div>CTA final</a>
+    <a class="nav-item" href="#footer"><div class="nav-dot dot-low"></div>Footer</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Resumen</div>
+    <a class="nav-item" href="#prioridades"><span class="nav-num">→</span>Prioridades</a>
+  </div>
+
+  <div class="sidebar-legend">
+    <div class="legend-title">Impacto</div>
+    <div class="legend-item"><div class="nav-dot dot-high"></div>Alto</div>
+    <div class="legend-item"><div class="nav-dot dot-med"></div>Medio</div>
+    <div class="legend-item"><div class="nav-dot dot-low"></div>Bajo</div>
+    <div class="legend-item"><div class="nav-dot dot-ux"></div>UX / Comportamiento</div>
+  </div>
+
+  <div class="sidebar-footer">
+    console.nippy.la<br>
+    Basado en sistema nippy.la<br>
+    Abril 2026
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+  <!-- HEADER -->
+  <div style="margin-bottom:32px">
+    <div class="doc-eyebrow"><span class="ey-d"></span>CONSOLE · EXTERNO<span class="ey-d"></span></div>
+    <div class="doc-title">console.nippy.la — cambios para<br><em>el equipo de tecnología.</em></div>
+    <div class="doc-desc">Análisis completo de cambios a aplicar en Console externo, alineando con el sistema tipográfico y visual establecido en nippy.la. Incluye especificaciones técnicas exactas para cada cambio.</div>
+    <div class="doc-meta">
+      <div class="meta-item"><div class="meta-dot" style="background:#ef4444"></div>5 cambios de alto impacto</div>
+      <div class="meta-item"><div class="meta-dot" style="background:#f59e0b"></div>4 cambios de impacto medio</div>
+      <div class="meta-item"><div class="meta-dot" style="background:#22c55e"></div>2 cambios menores</div>
+      <div class="meta-item"><div class="meta-dot" style="background:#8b5cf6"></div>2 cambios de UX</div>
+    </div>
+  </div>
+
+  <div class="context-box">
+    <div class="context-title">Contexto del cambio</div>
+    <div class="context-grid">
+      <div class="context-item">
+        <div class="context-label">Regla base</div>
+        <div class="context-val">nippy.la define el estándar visual de toda la marca. Console hereda ese sistema y lo adapta a su fondo oscuro.</div>
+      </div>
+      <div class="context-item">
+        <div class="context-label">Fondo</div>
+        <div class="context-val">Console mantiene fondo negro #0a0a0a como identidad diferenciada. No cambia.</div>
+      </div>
+      <div class="context-item">
+        <div class="context-label">Fuente</div>
+        <div class="context-val">Figtree — misma que nippy.la. Pesos: 200, 300, 400, 500, 600, 700 + italic.</div>
+      </div>
+      <div class="context-item">
+        <div class="context-label">Acento de color</div>
+        <div class="context-val">#3b82f6 — mismo azul que nippy.la. Aplicación idéntica.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <div class="summary-title">Resumen de cambios</div>
+    <div class="summary-grid">
+      <div class="summary-stat"><div class="stat-num">9</div><div class="stat-lbl">Secciones con cambios</div></div>
+      <div class="summary-stat"><div class="stat-num">6</div><div class="stat-lbl">Correcciones de copy</div></div>
+      <div class="summary-stat"><div class="stat-num">1</div><div class="stat-lbl">Rediseño de sección</div></div>
+      <div class="summary-stat"><div class="stat-num">0</div><div class="stat-lbl">Cambios de contenido</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════
+       01 · NAVBAR
+  ══════════════════════ -->
+  <div class="section" id="navbar">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div class="section-info">
+        <div class="section-title">Navbar</div>
+        <div class="section-desc">La barra de navegación de Console tiene estructura y tipografía diferente a nippy.la. Al ser el mismo ecosistema deben verse como parte de la misma familia.</div>
+        <div class="section-badges">
+          <span class="badge badge-high">Alto impacto</span>
+          <span class="badge badge-system">Sistema</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISUAL PREVIEW NAVBAR -->
+    <div class="preview-wrap">
+      <div class="preview-header">
+        <span class="preview-header-label">Vista previa — Navbar</span>
+      </div>
+      <div class="preview-grid">
+        <div class="preview-side preview-dark" style="padding:16px 24px">
+          <span class="preview-tag preview-tag-before">Antes</span>
+          <div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between">
+            <div style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:800;font-style:italic;color:white">Nippy ▷</div>
+            <div style="display:flex;gap:20px">
+              <span style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:400;color:rgba(255,255,255,0.7)">Soluciones</span>
+              <span style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:400;color:rgba(255,255,255,0.7)">Nosotros</span>
+              <span style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:400;color:rgba(255,255,255,0.7)">Changelog</span>
+            </div>
+            <div style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:600;color:white;background:#3b82f6;padding:7px 16px;border-radius:100px;letter-spacing:0.02em">Dashboard →</div>
+          </div>
+        </div>
+        <div class="preview-side preview-dark" style="padding:16px 24px">
+          <span class="preview-tag preview-tag-after">Después</span>
+          <div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between">
+            <div style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:800;font-style:italic;color:white">Nippy ▷</div>
+            <div style="display:flex;gap:20px">
+              <span style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:400;color:rgba(255,255,255,0.75)">Soluciones</span>
+              <span style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:400;color:rgba(255,255,255,0.75)">Nosotros</span>
+              <span style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:400;color:rgba(255,255,255,0.75)">Changelog</span>
+            </div>
+            <div style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:600;color:white;background:#3b82f6;padding:8px 18px;border-radius:8px">Dashboard →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <table class="change-table">
+      <thead><tr><th>Elemento</th><th>Estado actual</th><th>Cambio</th><th>Especificación</th></tr></thead>
+          <td class="td-before">Altura distinta a nippy.la</td>
+          <td class="td-after">Alinear al mismo height que nippy.la</td>
+          <td class="td-note">Verificar padding top/bottom — debe ser consistente entre ambos productos</td>
+        </tr>
+        <tr>
+          <td class="td-element">Links de nav</td>
+          <td class="td-before">Soluciones, Nosotros, Changelog — 3 links</td>
+          <td class="td-after">Mismo tratamiento tipográfico que nippy.la</td>
+          <td class="td-note"><span class="mono">14px / weight 400 / color rgba(255,255,255,0.75)</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Link activo / hover</td>
+          <td class="td-before">Sin definir visualmente</td>
+          <td class="td-after">color white en hover, color #3b82f6 en activo</td>
+          <td class="td-note">Igual que nippy.la pero adaptado al fondo oscuro</td>
+        </tr>
+        <tr>
+          <td class="td-element">Botón "Dashboard →"</td>
+          <td class="td-before">Azul sólido, border-radius muy alto, texto sin flecha</td>
+          <td class="td-after">Conservar azul. Agregar flecha → al texto. Reducir border-radius a 8px</td>
+          <td class="td-note"><span class="mono">background #3b82f6 / color white / font-weight 600 / border-radius 8px / padding 8px 18px</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════
+       02 · HERO
+  ══════════════════════ -->
+  <div class="section" id="hero">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div class="section-info">
+        <div class="section-title">Hero</div>
+        <div class="section-desc">El headline carece del acento italic azul que es marca registrada del sistema tipográfico Nippy. Las métricas inline del hero necesitan más estructura visual.</div>
+        <div class="section-badges">
+          <span class="badge badge-high">Alto impacto</span>
+          <span class="badge badge-system">Sistema</span>
+        </div>
+      </div>
+    </div>
+
+    <table class="change-table">
+      <thead><tr><th>Elemento</th><th>Estado actual</th><th>Cambio</th><th>Especificación</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="td-element">Eyebrow "CONSOLE BY NIPPY"</td>
+          <td class="td-before">Tiene guiones ✓ — verificar estilos</td>
+          <td class="td-after">Confirmar especificación exacta</td>
+          <td class="td-note"><span class="mono">11px / weight 600 / tracking 0.12em / #3b82f6</span><br>Guiones: <span class="mono">width 16px / height 1px / background #3b82f6 / opacity 0.5</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Headline principal</td>
+          <td class="td-before">"Inteligencia para la gigtech." — sin acento italic</td>
+          <td class="td-after">"Inteligencia para la <em>gigtech.</em>" — última palabra en italic + azul</td>
+          <td class="td-note">El texto "gigtech." dentro de un <span class="mono">&lt;em&gt;</span> o <span class="mono">&lt;span&gt;</span> con <span class="mono">font-style italic / color #3b82f6</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Headline — peso y tamaño</td>
+          <td class="td-before">Weight correcto (300) ✓</td>
+          <td class="td-after">Sin cambios en peso</td>
+          <td class="td-note"><span class="mono">font-weight 300 / letter-spacing -0.025em / color white</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">"30M datos procesados." y "+700K workers conectados."</td>
+          <td class="td-before">Texto plano, sin jerarquía, muy pequeño</td>
+          <td class="td-after">Separar visualmente. Agregar separador · entre ellos. Weight 400.</td>
+          <td class="td-note"><span class="mono">font-size 14px / weight 400 / color rgba(255,255,255,0.55)</span><br>Formato: "30M datos procesados · +700K workers conectados"</td>
+        </tr>
+        <tr>
+          <td class="td-element">Botón "DASHBOARD"</td>
+          <td class="td-before">Todo en uppercase, sin flecha</td>
+          <td class="td-after">"Dashboard →" — sentence case con flecha</td>
+          <td class="td-note"><span class="mono">font-weight 600 / text-transform none</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- VISUAL PREVIEW HERO -->
+    <div class="preview-wrap">
+      <div class="preview-header">
+        <span class="preview-header-label">Vista previa — Hero</span>
+      </div>
+      <div class="preview-grid">
+        <div class="preview-side preview-dark">
+          <span class="preview-tag preview-tag-before">Antes</span>
+          <div style="margin-top:20px">
+            <div style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#3b82f6;display:flex;align-items:center;gap:8px;margin-bottom:16px">
+              <span style="display:inline-block;width:16px;height:1px;background:#3b82f6;opacity:0.5"></span>
+              CONSOLE BY NIPPY
+              <span style="display:inline-block;width:16px;height:1px;background:#3b82f6;opacity:0.5"></span>
+            </div>
+            <div style="font-family:'Figtree',sans-serif;font-size:36px;font-weight:300;letter-spacing:-0.025em;color:white;line-height:1.1;margin-bottom:12px">
+              Inteligencia para<br>la gigtech.
+            </div>
+            <div style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:300;color:rgba(255,255,255,0.4);margin-bottom:4px">30M datos procesados.</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:300;color:rgba(255,255,255,0.4);margin-bottom:16px">+700K workers conectados.</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:600;color:white;background:#3b82f6;padding:8px 18px;border-radius:100px;display:inline-block;letter-spacing:0.04em;text-transform:uppercase">DASHBOARD</div>
+          </div>
+        </div>
+        <div class="preview-side preview-dark">
+          <span class="preview-tag preview-tag-after">Después</span>
+          <div style="margin-top:20px">
+            <div style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#3b82f6;display:flex;align-items:center;gap:8px;margin-bottom:16px">
+              <span style="display:inline-block;width:16px;height:1px;background:#3b82f6;opacity:0.5"></span>
+              CONSOLE BY NIPPY
+              <span style="display:inline-block;width:16px;height:1px;background:#3b82f6;opacity:0.5"></span>
+            </div>
+            <div style="font-family:'Figtree',sans-serif;font-size:36px;font-weight:300;letter-spacing:-0.025em;color:white;line-height:1.1;margin-bottom:12px">
+              Inteligencia para<br>la <em style="font-style:italic;color:#3b82f6">gigtech.</em>
+            </div>
+            <div style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:400;color:rgba(255,255,255,0.55);margin-bottom:16px">30M datos procesados · +700K workers conectados</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:600;color:white;background:#3b82f6;padding:8px 18px;border-radius:8px;display:inline-block">Dashboard →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-block">
+      <div class="spec-header">
+        <div class="spec-label"><div class="spec-icon">CSS</div>Especificación — acento italic en headline</div>
+        <button class="copy-btn" onclick="copySpec(this)">Copiar</button>
+      </div>
+      <div class="spec-text"><span class="comment">/* Headline hero con acento italic */</span>
+.hero-headline {
+  <span class="key">font-size</span>: <span class="val">clamp(48px, 6vw, 80px)</span>;
+  <span class="key">font-weight</span>: <span class="val">300</span>;
+  <span class="key">letter-spacing</span>: <span class="val">-0.025em</span>;
+  <span class="key">color</span>: <span class="val">white</span>;
+  <span class="key">line-height</span>: <span class="val">1.1</span>;
+}
+
+.hero-headline em {
+  <span class="key">font-style</span>: <span class="val">italic</span>;
+  <span class="key">color</span>: <span class="val">#3b82f6</span>;
+}
+
+<span class="comment">/* HTML */</span>
+&lt;h1 class="hero-headline"&gt;
+  Inteligencia para la &lt;em&gt;gigtech.&lt;/em&gt;
+&lt;/h1&gt;</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════
+       03 · MÉTRICAS
+  ══════════════════════ -->
+  <div class="section" id="metricas">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <div class="section-info">
+        <div class="section-title">Métricas — 2B / 30M</div>
+        <div class="section-desc">Los mismos datos que aparecen en nippy.la tratados de forma completamente distinta. Peso incorrecto, labels en uppercase (mal uso del sistema), sin barra de acento y demasiado espacio vacío.</div>
+        <div class="section-badges">
+          <span class="badge badge-high">Alto impacto</span>
+          <span class="badge badge-system">Sistema</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-card">
+      <div class="note-icon">⚠</div>
+      <div class="note-text"><strong>Inconsistencia crítica:</strong> El dato "+2B trabajadores gig" aparece en nippy.la con weight 200, barra azul y label en weight 400. En Console aparece como "2B" en weight 300, sin barra, con label en uppercase con tracking. Son el mismo dato de la misma empresa tratado diferente en dos productos de la misma marca.</div>
+    </div>
+
+    <table class="change-table">
+      <thead><tr><th>Elemento</th><th>Estado actual</th><th>Cambio</th><th>Especificación</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="td-element">Números 2B / 30M</td>
+          <td class="td-before">font-weight 300</td>
+          <td class="td-after">font-weight 200</td>
+          <td class="td-note"><span class="mono">font-weight 200 / letter-spacing -0.03em / color white</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Barra decorativa</td>
+          <td class="td-before">No existe</td>
+          <td class="td-after">Agregar línea azul bajo cada número</td>
+          <td class="td-note"><span class="mono">width 32px / height 1.5px / background #3b82f6 / opacity 0.4 / margin-top 8px</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Labels "TRABAJADORES GIG EN EL MUNDO"</td>
+          <td class="td-before">Uppercase + tracking — tratados como eyebrow incorrecto</td>
+          <td class="td-after">Body small, sentence case, sin uppercase</td>
+          <td class="td-note"><span class="mono">font-size 13px / weight 400 / color rgba(255,255,255,0.55) / text-transform none / letter-spacing 0</span><br>Texto: "Trabajadores gig en el mundo" / "Datos procesados en el Nippy Lake"</td>
+        </tr>
+        <tr>
+          <td class="td-element">Espacio vacío de la sección</td>
+          <td class="td-before">Padding excesivo — ocupa casi pantalla completa</td>
+          <td class="td-after">Reducir padding top/bottom de la sección</td>
+          <td class="td-note">Reducir <span class="mono">padding-top</span> y <span class="mono">padding-bottom</span> de la sección en ~40%. El contenido debe respirar pero no flotar.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- VISUAL PREVIEW MÉTRICAS -->
+    <div class="preview-wrap">
+      <div class="preview-header">
+        <span class="preview-header-label">Vista previa — Métricas</span>
+      </div>
+      <div class="preview-grid">
+        <div class="preview-side preview-dark">
+          <span class="preview-tag preview-tag-before">Antes</span>
+          <div style="margin-top:24px;display:flex;gap:48px">
+            <div>
+              <div style="font-family:'Figtree',sans-serif;font-size:52px;font-weight:300;letter-spacing:-0.02em;color:white;line-height:1">2B</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:10px;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:10px;line-height:1.5">TRABAJADORES GIG<br>EN EL MUNDO</div>
+            </div>
+            <div>
+              <div style="font-family:'Figtree',sans-serif;font-size:52px;font-weight:300;letter-spacing:-0.02em;color:white;line-height:1">30M</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:10px;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:10px;line-height:1.5">DATOS PROCESADOS<br>EN EL NIPPY LAKE</div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-side preview-dark">
+          <span class="preview-tag preview-tag-after">Después</span>
+          <div style="margin-top:24px;display:flex;gap:48px">
+            <div>
+              <div style="font-family:'Figtree',sans-serif;font-size:52px;font-weight:200;letter-spacing:-0.03em;color:white;line-height:1">2B</div>
+              <div style="width:32px;height:1.5px;background:#3b82f6;opacity:0.4;margin:10px 0 8px"></div>
+              <div style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:400;color:rgba(255,255,255,0.55)">Trabajadores gig<br>en el mundo</div>
+            </div>
+            <div>
+              <div style="font-family:'Figtree',sans-serif;font-size:52px;font-weight:200;letter-spacing:-0.03em;color:white;line-height:1">30M</div>
+              <div style="width:32px;height:1.5px;background:#3b82f6;opacity:0.4;margin:10px 0 8px"></div>
+              <div style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:400;color:rgba(255,255,255,0.55)">Datos procesados<br>en el Nippy Lake</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-block">
+      <div class="spec-header">
+        <div class="spec-label"><div class="spec-icon">CSS</div>Especificación — métricas alineadas al sistema</div>
+        <button class="copy-btn" onclick="copySpec(this)">Copiar</button>
+      </div>
+      <div class="spec-text"><span class="comment">/* Número de métrica */</span>
+.metric-number {
+  <span class="key">font-size</span>: <span class="val">clamp(64px, 8vw, 96px)</span>;
+  <span class="key">font-weight</span>: <span class="val">200</span>;
+  <span class="key">letter-spacing</span>: <span class="val">-0.03em</span>;
+  <span class="key">color</span>: <span class="val">white</span>;
+  <span class="key">line-height</span>: <span class="val">1</span>;
+}
+
+<span class="comment">/* Barra decorativa */</span>
+.metric-bar {
+  <span class="key">width</span>: <span class="val">32px</span>;
+  <span class="key">height</span>: <span class="val">1.5px</span>;
+  <span class="key">background</span>: <span class="val">#3b82f6</span>;
+  <span class="key">opacity</span>: <span class="val">0.4</span>;
+  <span class="key">margin</span>: <span class="val">10px 0 8px</span>;
+}
+
+<span class="comment">/* Label de métrica */</span>
+.metric-label {
+  <span class="key">font-size</span>: <span class="val">13px</span>;
+  <span class="key">font-weight</span>: <span class="val">400</span>;
+  <span class="key">color</span>: <span class="val">rgba(255,255,255,0.55)</span>;
+  <span class="key">text-transform</span>: <span class="val">none</span>;
+  <span class="key">letter-spacing</span>: <span class="val">0</span>;
+}</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════
+       04 · CUATRO MUNDOS
+  ══════════════════════ -->
+  <div class="section" id="cuatro-mundos">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <div class="section-info">
+        <div class="section-title">Una plataforma. Cuatro mundos.</div>
+        <div class="section-desc">Los recuadros con borde blanco flotando sobre negro crean discontinuidad visual. No hay espacio entre el borde inferior de los recuadros y la siguiente sección. El cuadrante negro sobre negro hace que el contenido desaparezca.</div>
+        <div class="section-badges">
+          <span class="badge badge-high">Alto impacto</span>
+          <span class="badge badge-ux">Rediseño de sección</span>
+          <span class="badge badge-copy">Copy</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISUAL PREVIEW CUATRO MUNDOS -->
+    <div class="preview-wrap">
+      <div class="preview-header">
+        <span class="preview-header-label">Vista previa — Cuatro mundos (cuadrantes)</span>
+      </div>
+      <div class="preview-grid">
+        <div class="preview-side preview-dark">
+          <span class="preview-tag preview-tag-before">Antes</span>
+          <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:4px">
+            <div style="border:1px solid rgba(255,255,255,0.15);padding:16px;border-radius:4px">
+              <div style="font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;letter-spacing:0.1em;color:#3b82f6;margin-bottom:8px">PLATAFORMAS</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:300;color:rgba(255,255,255,0.7);margin-bottom:10px">Gestionás miles de workers.</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:20px;font-weight:300;color:#3b82f6">100<span style="font-size:12px">%</span></div>
+            </div>
+            <div style="border:1px solid rgba(255,255,255,0.15);padding:16px;background:#f8fafc;border-radius:4px">
+              <div style="font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;letter-spacing:0.1em;color:#3b82f6;margin-bottom:8px">FINTECHS Y BANCOS</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:300;color:#475569;margin-bottom:10px">Trabajan, consumen, transaccionan.</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:20px;font-weight:300;color:#3b82f6">360<span style="font-size:12px">°</span></div>
+            </div>
+            <div style="border:1px solid rgba(255,255,255,0.15);padding:16px;background:#f8fafc;border-radius:4px">
+              <div style="font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;letter-spacing:0.1em;color:#3b82f6;margin-bottom:8px">GOBIERNOS</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:300;color:#475569;margin-bottom:10px">La gigtech ya es economía real.</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:20px;font-weight:300;color:#3b82f6">LIVE</div>
+            </div>
+            <div style="border:1px solid rgba(255,255,255,0.15);padding:16px;border-radius:4px">
+              <div style="font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;letter-spacing:0.1em;color:#3b82f6;margin-bottom:8px">INVESTIGACIÓN</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:300;color:rgba(255,255,255,0.4);margin-bottom:10px">Console pone los datos.</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:20px;font-weight:300;color:#3b82f6">30M</div>
+            </div>
+          </div>
+          <div style="font-family:'Figtree',sans-serif;font-size:10px;color:rgba(255,255,255,0.3);margin-top:8px">↑ sin espacio al pie — se corta aquí</div>
+        </div>
+        <div class="preview-side preview-dark">
+          <span class="preview-tag preview-tag-after">Después</span>
+          <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:2px">
+            <div style="background:#111111;padding:18px">
+              <div style="font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;letter-spacing:0.1em;color:#3b82f6;margin-bottom:8px">PLATAFORMAS</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:400;color:rgba(255,255,255,0.65);margin-bottom:10px">Gestiona miles de workers.</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:20px;font-weight:300;color:#3b82f6">100<span style="font-size:12px">%</span></div>
+            </div>
+            <div style="background:#f8fafc;padding:18px">
+              <div style="font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;letter-spacing:0.1em;color:#3b82f6;margin-bottom:8px">FINTECHS Y BANCOS</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:400;color:#475569;margin-bottom:10px">Trabajan, consumen, transaccionan.</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:20px;font-weight:300;color:#3b82f6">360<span style="font-size:12px">°</span></div>
+            </div>
+            <div style="background:#f8fafc;padding:18px">
+              <div style="font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;letter-spacing:0.1em;color:#3b82f6;margin-bottom:8px">GOBIERNOS</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:400;color:#475569;margin-bottom:10px">La gigtech ya es economía real.</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:20px;font-weight:300;color:#3b82f6">LIVE</div>
+            </div>
+            <div style="background:#141414;padding:18px">
+              <div style="font-family:'Figtree',sans-serif;font-size:9px;font-weight:600;letter-spacing:0.1em;color:#3b82f6;margin-bottom:8px">INVESTIGACIÓN</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:400;color:rgba(255,255,255,0.65);margin-bottom:10px">Console pone los datos.</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:20px;font-weight:300;color:#3b82f6">30M</div>
+            </div>
+          </div>
+          <div style="font-family:'Figtree',sans-serif;font-size:10px;color:rgba(255,255,255,0.3);margin-top:8px">↑ sin bordes + padding-bottom 80px a continuación</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proposal-card">
+      <div class="proposal-icon">💡</div>
+      <div class="proposal-text"><strong>Propuesta de rediseño:</strong> Eliminar los bordes de los recuadros. Reemplazar por divisiones de color planas — fondo levemente diferente al negro base para los cuadrantes que hoy son "invisibles". Esto integra la sección orgánicamente en lugar de que se vean como ventanas flotantes. Agregar padding-bottom generoso antes de la siguiente sección.</div>
+    </div>
+
+    <table class="change-table">
+      <thead><tr><th>Elemento</th><th>Estado actual</th><th>Cambio</th><th>Especificación</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="td-element">Eyebrow "— PARA QUIÉN —"</td>
+          <td class="td-before">Tiene guiones ✓ — verificar estilos</td>
+          <td class="td-after">Confirmar especificación</td>
+          <td class="td-note"><span class="mono">11px / weight 600 / tracking 0.12em / #3b82f6</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Bordes de los recuadros</td>
+          <td class="td-before">Border blanco en cuadrantes — flotantes, discontinuos</td>
+          <td class="td-after">Eliminar bordes. Usar fondo diferenciado por cuadrante</td>
+          <td class="td-note">Cuadrantes oscuros: <span class="mono">background #0a0a0a</span> (actual)<br>Cuadrantes "claros": <span class="mono">background #141414</span> o <span class="mono">#0f172a</span> — sin borde</td>
+        </tr>
+        <tr>
+          <td class="td-element">Cuadrante negro sobre negro</td>
+          <td class="td-before">Labels y texto invisibles — no hay contraste</td>
+          <td class="td-after">Se resuelve con el cambio de fondo diferenciado</td>
+          <td class="td-note">Con fondo <span class="mono">#141414</span> o similar el texto blanco tiene contraste suficiente</td>
+        </tr>
+        <tr>
+          <td class="td-element">Espacio al final de la sección</td>
+          <td class="td-before">Sin padding-bottom — se corta en la siguiente sección</td>
+          <td class="td-after">Agregar padding-bottom</td>
+          <td class="td-note"><span class="mono">padding-bottom: 80px</span> mínimo en el contenedor de la sección</td>
+        </tr>
+        <tr>
+          <td class="td-element">Textos descriptivos de cuadrantes</td>
+          <td class="td-before">font-weight 300</td>
+          <td class="td-after">font-weight 400</td>
+          <td class="td-note"><span class="mono">font-size 14px / weight 400 / color rgba(255,255,255,0.65)</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">"Gestionás miles de workers."</td>
+          <td class="td-before">Voseo</td>
+          <td class="td-after">"Gestiona miles de workers."</td>
+          <td class="td-note">Idioma neutro — mismo criterio que nippy.la</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════
+       05 · CÓMO FUNCIONA
+  ══════════════════════ -->
+  <div class="section" id="como-funciona">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <div class="section-info">
+        <div class="section-title">Cómo funciona — 3 pasos</div>
+        <div class="section-desc">Animación demasiado lenta. Body en weight 300. Voseo en el tercer paso.</div>
+        <div class="section-badges">
+          <span class="badge badge-med">Impacto medio</span>
+          <span class="badge badge-ux">UX / Animación</span>
+          <span class="badge badge-copy">Copy</span>
+        </div>
+      </div>
+    </div>
+
+    <table class="change-table">
+      <thead><tr><th>Elemento</th><th>Estado actual</th><th>Cambio</th><th>Especificación</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="td-element">Eyebrow "— CÓMO FUNCIONA —"</td>
+          <td class="td-before">Tiene guiones ✓ — verificar estilos</td>
+          <td class="td-after">Confirmar especificación</td>
+          <td class="td-note"><span class="mono">11px / weight 600 / tracking 0.12em / #3b82f6</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Animación de aparición de los 3 ítems</td>
+          <td class="td-before">Stagger muy lento — los ítems aparecen de a uno con delay largo</td>
+          <td class="td-after">Reducir delay entre ítems. Máximo 150ms entre cada uno.</td>
+          <td class="td-note">Recomendado: <span class="mono">transition: opacity 0.3s ease, transform 0.3s ease</span><br>Delay entre ítems: <span class="mono">0ms / 100ms / 200ms</span> — no más de 200ms total</td>
+        </tr>
+        <tr>
+          <td class="td-element">Body de cada paso</td>
+          <td class="td-before">font-weight 300</td>
+          <td class="td-after">font-weight 400</td>
+          <td class="td-note"><span class="mono">font-size 14px / weight 400 / color #64748b (sobre fondo claro)</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">"Vos actúas" — título paso 3</td>
+          <td class="td-before">Voseo</td>
+          <td class="td-after">"Tú actúas"</td>
+          <td class="td-note">Idioma neutro. Mantiene el paralelismo: "El worker actúa → La IA cruza → Tú actúas"</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- VISUAL PREVIEW CÓMO FUNCIONA -->
+    <div class="preview-wrap">
+      <div class="preview-header">
+        <span class="preview-header-label">Vista previa — Cómo funciona · paso 3 + copy</span>
+      </div>
+      <div class="preview-grid">
+        <div class="preview-side preview-light">
+          <span class="preview-tag preview-tag-before">Antes</span>
+          <div style="margin-top:24px">
+            <div style="display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #e2e8f0">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#94a3b8;width:20px;flex-shrink:0;margin-top:2px">03</div>
+              <div style="width:2px;height:40px;background:#3b82f6;flex-shrink:0;margin-top:2px"></div>
+              <div>
+                <div style="font-family:'Figtree',sans-serif;font-size:16px;font-weight:400;color:#0f172a;margin-bottom:4px">Vos actúas</div>
+                <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:300;color:#64748b;line-height:1.5">Tu operación. Tu dashboard. Decisiones respaldadas por datos reales de la gig economy latinoamericana.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-side preview-light">
+          <span class="preview-tag preview-tag-after">Después</span>
+          <div style="margin-top:24px">
+            <div style="display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #e2e8f0">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#94a3b8;width:20px;flex-shrink:0;margin-top:2px">03</div>
+              <div style="width:2px;height:40px;background:#3b82f6;flex-shrink:0;margin-top:2px"></div>
+              <div>
+                <div style="font-family:'Figtree',sans-serif;font-size:16px;font-weight:400;color:#0f172a;margin-bottom:4px">Tú actúas</div>
+                <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:400;color:#64748b;line-height:1.5">Tu operación. Tu dashboard. Decisiones respaldadas por datos reales de la gig economy latinoamericana.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-block">
+      <div class="spec-header">
+        <div class="spec-label"><div class="spec-icon">CSS</div>Especificación — animación de los 3 pasos</div>
+        <button class="copy-btn" onclick="copySpec(this)">Copiar</button>
+      </div>
+      <div class="spec-text"><span class="comment">/* Animación corregida — rápida y limpia */</span>
+.step-item {
+  <span class="key">opacity</span>: <span class="val">0</span>;
+  <span class="key">transform</span>: <span class="val">translateY(12px)</span>;
+  <span class="key">transition</span>: <span class="val">opacity 0.3s ease, transform 0.3s ease</span>;
+}
+
+.step-item.visible {
+  <span class="key">opacity</span>: <span class="val">1</span>;
+  <span class="key">transform</span>: <span class="val">translateY(0)</span>;
+}
+
+.step-item:nth-child(1) { <span class="key">transition-delay</span>: <span class="val">0ms</span>; }
+.step-item:nth-child(2) { <span class="key">transition-delay</span>: <span class="val">100ms</span>; }
+.step-item:nth-child(3) { <span class="key">transition-delay</span>: <span class="val">200ms</span>; }
+
+<span class="comment">/* Alternativa: mostrar todos juntos sin stagger */</span>
+<span class="comment">/* Si el stagger sigue siendo lento, eliminarlo y usar */</span>
+<span class="comment">/* un fade-in simple de 0.4s para toda la sección */</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════
+       06 · MÓDULOS
+  ══════════════════════ -->
+  <div class="section" id="modulos">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <div class="section-info">
+        <div class="section-title">Módulos — Supply, Gamificación… Console Partners</div>
+        <div class="section-desc">El problema más impactante visualmente. Los nombres de módulos están en tamaño display (~52px) cuando son features — deben ir en H3 (22px). Igual que se corrigió en nippy.la.</div>
+        <div class="section-badges">
+          <span class="badge badge-high">Alto impacto</span>
+          <span class="badge badge-system">Sistema</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISUAL PREVIEW MÓDULOS -->
+    <div class="preview-wrap">
+      <div class="preview-header">
+        <span class="preview-header-label">Vista previa — Nombres de módulos</span>
+      </div>
+      <div class="preview-grid">
+        <div class="preview-side preview-dark">
+          <span class="preview-tag preview-tag-before">Antes</span>
+          <div style="margin-top:24px">
+            <div style="display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.07)">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#3b82f6;opacity:0.65;width:20px;flex-shrink:0;margin-top:8px">01</div>
+              <div>
+                <div style="font-family:'Figtree',sans-serif;font-size:44px;font-weight:300;letter-spacing:-0.02em;color:white;line-height:1">Supply</div>
+                <div style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:300;color:rgba(255,255,255,0.45);margin-top:4px">Beneficios y equipment directo al worker.</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:flex-start;padding:14px 0">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#3b82f6;opacity:0.65;width:20px;flex-shrink:0;margin-top:8px">02</div>
+              <div>
+                <div style="font-family:'Figtree',sans-serif;font-size:44px;font-weight:300;letter-spacing:-0.02em;color:white;line-height:1">Gamificación</div>
+                <div style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:300;color:rgba(255,255,255,0.45);margin-top:4px">Cada acción genera una señal.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-side preview-dark">
+          <span class="preview-tag preview-tag-after">Después</span>
+          <div style="margin-top:24px">
+            <div style="display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.07)">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#3b82f6;opacity:0.65;width:20px;flex-shrink:0;margin-top:4px">01</div>
+              <div>
+                <div style="font-family:'Figtree',sans-serif;font-size:22px;font-weight:400;letter-spacing:-0.01em;color:white;line-height:1.2">Supply</div>
+                <div style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:400;color:rgba(255,255,255,0.55);margin-top:5px">Beneficios y equipment directo al worker.</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:flex-start;padding:14px 0">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#3b82f6;opacity:0.65;width:20px;flex-shrink:0;margin-top:4px">02</div>
+              <div>
+                <div style="font-family:'Figtree',sans-serif;font-size:22px;font-weight:400;letter-spacing:-0.01em;color:white;line-height:1.2">Gamificación</div>
+                <div style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:400;color:rgba(255,255,255,0.55);margin-top:5px">Cada acción genera una señal.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-card">
+      <div class="note-icon">⚠</div>
+      <div class="note-text"><strong>Mismo problema que tenía nippy.la antes del fix:</strong> Supply, Gamificación, Educación, Analytics, Devoluciones, Eventos, Beneficios, Avances, Encuestas, Reportes, Console Equipos, Console Partners — todos en ~52px compiten visualmente con "Todo en una plataforma." que es el H1. La jerarquía está invertida.</div>
+    </div>
+
+    <table class="change-table">
+      <thead><tr><th>Elemento</th><th>Estado actual</th><th>Cambio</th><th>Especificación</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="td-element">Eyebrow "— MÓDULOS ACTIVOS —"</td>
+          <td class="td-before">Tiene guiones ✓ — verificar estilos</td>
+          <td class="td-after">Confirmar especificación</td>
+          <td class="td-note"><span class="mono">11px / weight 600 / tracking 0.12em / #3b82f6</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Headline "Todo en una plataforma."</td>
+          <td class="td-before">Correcto ✓</td>
+          <td class="td-after">Sin cambios</td>
+          <td class="td-note"><span class="mono">font-weight 300 / letter-spacing -0.02em</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Nombres de módulos (Supply, Gamificación, etc.)</td>
+          <td class="td-before">~52px / weight 300 — tamaño display incorrecto</td>
+          <td class="td-after">22px / weight 400</td>
+          <td class="td-note"><span class="mono">font-size 22px / weight 400 / letter-spacing -0.01em</span><br>Color: white en fondo oscuro, #0f172a en fondo claro</td>
+        </tr>
+        <tr>
+          <td class="td-element">Números de orden (01, 02…)</td>
+          <td class="td-before">Existen en azul tenue ✓ — verificar estilos</td>
+          <td class="td-after">Confirmar especificación</td>
+          <td class="td-note"><span class="mono">font-size 11px / weight 600 / color #3b82f6 / opacity 0.65 / letter-spacing 0.08em</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Descriptions de módulos</td>
+          <td class="td-before">font-weight 300</td>
+          <td class="td-after">font-weight 400</td>
+          <td class="td-note"><span class="mono">font-size 14px / weight 400</span><br>Color: <span class="mono">rgba(255,255,255,0.55)</span> en fondo oscuro, <span class="mono">#64748b</span> en fondo claro</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════
+       07 · EL PRODUCTO
+  ══════════════════════ -->
+  <div class="section" id="producto">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <div class="section-info">
+        <div class="section-title">El producto — Console.</div>
+        <div class="section-desc">El título "Console." tiene un peso demasiado alto comparado con cómo aparece en nippy.la. Los textos secundarios en weight 300.</div>
+        <div class="section-badges">
+          <span class="badge badge-med">Impacto medio</span>
+          <span class="badge badge-system">Sistema</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISUAL PREVIEW EL PRODUCTO -->
+    <div class="preview-wrap">
+      <div class="preview-header">
+        <span class="preview-header-label">Vista previa — "Console." peso tipográfico</span>
+      </div>
+      <div class="preview-grid">
+        <div class="preview-side preview-light">
+          <span class="preview-tag preview-tag-before">Antes — weight 700</span>
+          <div style="margin-top:28px">
+            <div style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#3b82f6;display:flex;align-items:center;gap:8px;margin-bottom:12px">
+              <span style="display:inline-block;width:16px;height:1px;background:#3b82f6;opacity:0.5"></span>EL PRODUCTO
+            </div>
+            <div style="font-family:'Figtree',sans-serif;font-size:32px;font-weight:700;letter-spacing:-0.02em;color:#0f172a;margin-bottom:8px">Console.</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:16px;font-weight:300;color:#374151;margin-bottom:8px">Inteligencia operativa en tiempo real.</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:300;color:#64748b">Un dashboard por partner.<br>Cada dato, cada decisión.</div>
+          </div>
+        </div>
+        <div class="preview-side preview-light">
+          <span class="preview-tag preview-tag-after">Después — weight 300</span>
+          <div style="margin-top:28px">
+            <div style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#3b82f6;display:flex;align-items:center;gap:8px;margin-bottom:12px">
+              <span style="display:inline-block;width:16px;height:1px;background:#3b82f6;opacity:0.5"></span>EL PRODUCTO
+            </div>
+            <div style="font-family:'Figtree',sans-serif;font-size:32px;font-weight:300;letter-spacing:-0.025em;color:#0f172a;margin-bottom:8px">Console.</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:16px;font-weight:300;color:#374151;margin-bottom:8px">Inteligencia operativa en tiempo real.</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:400;color:#64748b">Un dashboard por partner.<br>Cada dato, cada decisión.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <table class="change-table">
+      <thead><tr><th>Elemento</th><th>Estado actual</th><th>Cambio</th><th>Especificación</th></tr></thead>
+          <td class="td-before">font-weight ~700 — demasiado pesado para el sistema</td>
+          <td class="td-after">font-weight 300 — igual que cualquier display del sistema</td>
+          <td class="td-note"><span class="mono">font-weight 300 / letter-spacing -0.025em</span><br>El impacto visual viene del tamaño, no del peso</td>
+        </tr>
+        <tr>
+          <td class="td-element">"Inteligencia operativa en tiempo real."</td>
+          <td class="td-before">Verificar peso</td>
+          <td class="td-after">font-weight 300 — es un subtítulo H2</td>
+          <td class="td-note"><span class="mono">font-weight 300 / letter-spacing -0.015em / color #0f172a</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">"Un dashboard por partner. Cada dato, cada decisión."</td>
+          <td class="td-before">font-weight 300</td>
+          <td class="td-after">font-weight 400</td>
+          <td class="td-note"><span class="mono">font-size 14px / weight 400 / color #64748b</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════
+       08 · CTA FINAL
+  ══════════════════════ -->
+  <div class="section" id="cta">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <div class="section-info">
+        <div class="section-title">CTA final — Tu operación tiene datos</div>
+        <div class="section-desc">Muy similar a nippy.la — bien estructurado. Ajustes menores en eyebrow, subtexto y voseo.</div>
+        <div class="section-badges">
+          <span class="badge badge-med">Impacto medio</span>
+          <span class="badge badge-copy">Copy</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISUAL PREVIEW CTA -->
+    <div class="preview-wrap">
+      <div class="preview-header">
+        <span class="preview-header-label">Vista previa — CTA final · copy y eyebrow</span>
+      </div>
+      <div class="preview-grid">
+        <div class="preview-side preview-dark">
+          <span class="preview-tag preview-tag-before">Antes</span>
+          <div style="margin-top:24px;text-align:center">
+            <div style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#3b82f6;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px">
+              <span style="display:inline-block;width:14px;height:1px;background:#3b82f6;opacity:0.5"></span>
+              SIGUIENTE PASO
+              <span style="display:inline-block;width:14px;height:1px;background:#3b82f6;opacity:0.5"></span>
+            </div>
+            <div style="font-family:'Figtree',sans-serif;font-size:26px;font-weight:300;letter-spacing:-0.025em;color:white;line-height:1.15;margin-bottom:4px">Tu operación tiene datos.</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:26px;font-weight:300;letter-spacing:-0.025em;font-style:italic;color:#3b82f6;line-height:1.15;margin-bottom:14px">¿Los estás usando?</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:300;color:rgba(255,255,255,0.45);margin-bottom:14px">20 minutos. Sin slides genéricos.<br>Solo tu operación, tus datos, Console.</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:600;color:white;background:#3b82f6;padding:9px 20px;border-radius:100px;display:inline-block;margin-bottom:8px">Agendá una demo →</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:11px;color:rgba(255,255,255,0.4)">¿Ya tenés acceso? <span style="color:#3b82f6">Iniciá sesión →</span></div>
+          </div>
+        </div>
+        <div class="preview-side preview-dark">
+          <span class="preview-tag preview-tag-after">Después</span>
+          <div style="margin-top:24px;text-align:center">
+            <div style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.55);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px">
+              <span style="display:inline-block;width:14px;height:1px;background:white;opacity:0.35"></span>
+              SIGUIENTE PASO
+              <span style="display:inline-block;width:14px;height:1px;background:white;opacity:0.35"></span>
+            </div>
+            <div style="font-family:'Figtree',sans-serif;font-size:26px;font-weight:300;letter-spacing:-0.025em;color:white;line-height:1.15;margin-bottom:4px">Tu operación tiene datos.</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:26px;font-weight:300;letter-spacing:-0.025em;font-style:italic;color:#3b82f6;line-height:1.15;margin-bottom:14px">¿Los estás usando?</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:400;color:rgba(255,255,255,0.55);margin-bottom:14px">20 minutos. Sin slides genéricos.<br>Solo tu operación, tus datos, Console.</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:600;color:white;background:#3b82f6;padding:9px 20px;border-radius:8px;display:inline-block;margin-bottom:8px">Agenda una demo →</div>
+            <div style="font-family:'Figtree',sans-serif;font-size:11px;color:rgba(255,255,255,0.4)">¿Ya tienes acceso? <span style="color:#3b82f6">Inicia sesión →</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <table class="change-table">
+      <thead><tr><th>Elemento</th><th>Estado actual</th><th>Cambio</th><th>Especificación</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="td-element">Eyebrow "— SIGUIENTE PASO —"</td>
+          <td class="td-before">Tiene guiones ✓ — verificar color</td>
+          <td class="td-after">Confirmar que el color sea rgba(255,255,255,0.55) — no azul</td>
+          <td class="td-note"><span class="mono">11px / weight 600 / tracking 0.12em / color rgba(255,255,255,0.55)</span><br>Guiones: <span class="mono">background white / opacity 0.35</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Subtexto "20 minutos. Sin slides genéricos…"</td>
+          <td class="td-before">font-weight 300</td>
+          <td class="td-after">font-weight 400</td>
+          <td class="td-note"><span class="mono">font-size 14px / weight 400 / color rgba(255,255,255,0.55)</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">"Agendá una demo →"</td>
+          <td class="td-before">Voseo</td>
+          <td class="td-after">"Agenda una demo →"</td>
+          <td class="td-note">Idioma neutro</td>
+        </tr>
+        <tr>
+          <td class="td-element">"¿Ya tenés acceso? Iniciá sesión →"</td>
+          <td class="td-before">Voseo</td>
+          <td class="td-after">"¿Ya tienes acceso? Inicia sesión →"</td>
+          <td class="td-note">Idioma neutro</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════
+       09 · FOOTER
+  ══════════════════════ -->
+  <div class="section" id="footer">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <div class="section-info">
+        <div class="section-title">Footer</div>
+        <div class="section-desc">Muy similar al de nippy.la. Verificar especificaciones y corregir el tagline.</div>
+        <div class="section-badges">
+          <span class="badge badge-low">Impacto bajo</span>
+          <span class="badge badge-system">Sistema</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISUAL PREVIEW FOOTER -->
+    <div class="preview-wrap">
+      <div class="preview-header">
+        <span class="preview-header-label">Vista previa — Footer · labels y links</span>
+      </div>
+      <div class="preview-grid">
+        <div class="preview-side preview-light">
+          <span class="preview-tag preview-tag-before">Antes</span>
+          <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <div style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:700;color:#0f172a;margin-bottom:6px">Nippy Console</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:300;color:#64748b;line-height:1.5">Inteligencia de mercado para la gig economy en Latinoamérica.</div>
+            </div>
+            <div>
+              <div style="font-family:'Figtree',sans-serif;font-size:11px;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px">PRODUCTO</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:400;color:#64748b;margin-bottom:5px">Nippy Returns</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:400;color:#64748b;margin-bottom:5px">Product Lab</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:12px;font-weight:400;color:#64748b">Changelog</div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-side preview-light">
+          <span class="preview-tag preview-tag-after">Después</span>
+          <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <div style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:700;color:#0f172a;margin-bottom:6px">Nippy Console</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:13px;font-weight:400;color:#94a3b8;line-height:1.5">Inteligencia de mercado para la gig economy en Latinoamérica.</div>
+            </div>
+            <div>
+              <div style="font-family:'Figtree',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.10em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px">PRODUCTO</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:400;color:#64748b;margin-bottom:5px">Nippy Returns</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:400;color:#64748b;margin-bottom:5px">Product Lab</div>
+              <div style="font-family:'Figtree',sans-serif;font-size:14px;font-weight:400;color:#64748b">Changelog</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <table class="change-table">
+      <thead><tr><th>Elemento</th><th>Estado actual</th><th>Cambio</th><th>Especificación</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="td-element">Labels PRODUCTO / COMPAÑÍA / LEGAL</td>
+          <td class="td-before">Verificar estilos</td>
+          <td class="td-after">Confirmar especificación</td>
+          <td class="td-note"><span class="mono">font-size 10px / weight 600 / tracking 0.10em / uppercase / color #94a3b8</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Links del footer</td>
+          <td class="td-before">Verificar estilos</td>
+          <td class="td-after">Confirmar especificación</td>
+          <td class="td-note"><span class="mono">font-size 14px / weight 400 / color #64748b</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Tagline "Inteligencia de mercado para la gig economy en Latinoamérica."</td>
+          <td class="td-before">font-weight 300</td>
+          <td class="td-after">font-weight 400</td>
+          <td class="td-note"><span class="mono">font-size 13px / weight 400 / color #94a3b8</span></td>
+        </tr>
+        <tr>
+          <td class="td-element">Copyright</td>
+          <td class="td-before">Verificar estilos</td>
+          <td class="td-after">Confirmar especificación</td>
+          <td class="td-note"><span class="mono">font-size 12px / weight 400 / color #94a3b8</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════
+       PRIORIDADES
+  ══════════════════════ -->
+  <div class="section" id="prioridades">
+    <div class="section-header">
+      <span class="section-num">→</span>
+      <div class="section-info">
+        <div class="section-title">Orden de prioridad recomendado</div>
+        <div class="section-desc">Secuencia sugerida para el equipo de tecnología. Los cambios de alto impacto visual primero, los de verificación al final.</div>
+      </div>
+    </div>
+
+    <table class="priority-table">
+      <thead>
+        <tr>
+          <th style="width:40px">#</th>
+          <th>Cambio</th>
+          <th>Sección</th>
+          <th>Tipo</th>
+          <th>Esfuerzo estimado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600">1</td>
+          <td style="font-weight:500">Nombres de módulos: de ~52px a 22px / weight 400</td>
+          <td style="font-size:12px;color:var(--gray)">Módulos</td>
+          <td><span class="badge badge-high">Alto</span></td>
+          <td style="font-size:12px;color:var(--gray)">Bajo — cambio de CSS</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600">2</td>
+          <td style="font-weight:500">Headline hero: agregar italic azul en "gigtech."</td>
+          <td style="font-size:12px;color:var(--gray)">Hero</td>
+          <td><span class="badge badge-high">Alto</span></td>
+          <td style="font-size:12px;color:var(--gray)">Muy bajo — cambio de HTML + CSS</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600">3</td>
+          <td style="font-weight:500">Cuatro mundos: eliminar bordes, agregar padding-bottom</td>
+          <td style="font-size:12px;color:var(--gray)">Cuatro mundos</td>
+          <td><span class="badge badge-high">Alto</span></td>
+          <td style="font-size:12px;color:var(--gray)">Medio — cambio de layout</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600">4</td>
+          <td style="font-weight:500">Métricas: weight 200, barra azul, labels en body small</td>
+          <td style="font-size:12px;color:var(--gray)">Métricas 2B / 30M</td>
+          <td><span class="badge badge-high">Alto</span></td>
+          <td style="font-size:12px;color:var(--gray)">Bajo — cambio de CSS</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600">5</td>
+          <td style="font-weight:500">Body weight global: todos los párrafos de 300 a 400</td>
+          <td style="font-size:12px;color:var(--gray)">Toda la página</td>
+          <td><span class="badge badge-high">Alto</span></td>
+          <td style="font-size:12px;color:var(--gray)">Muy bajo — cambio de CSS global</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600">6</td>
+          <td style="font-weight:500">Animación de los 3 pasos: reducir delay a máx 200ms</td>
+          <td style="font-size:12px;color:var(--gray)">Cómo funciona</td>
+          <td><span class="badge badge-ux">UX</span></td>
+          <td style="font-size:12px;color:var(--gray)">Bajo — cambio de JS / CSS</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600">7</td>
+          <td style="font-weight:500">"Console." de weight 700 a weight 300</td>
+          <td style="font-size:12px;color:var(--gray)">El producto</td>
+          <td><span class="badge badge-med">Medio</span></td>
+          <td style="font-size:12px;color:var(--gray)">Muy bajo — cambio de CSS</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600">8</td>
+          <td style="font-weight:500">Voseo → idioma neutro (5 instancias)</td>
+          <td style="font-size:12px;color:var(--gray)">Cuatro mundos, Cómo funciona, CTA</td>
+          <td><span class="badge badge-copy">Copy</span></td>
+          <td style="font-size:12px;color:var(--gray)">Muy bajo — cambio de texto</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600">9</td>
+          <td style="font-weight:500">Navbar: alinear height, estilos de links y botón</td>
+          <td style="font-size:12px;color:var(--gray)">Navbar</td>
+          <td><span class="badge badge-med">Medio</span></td>
+          <td style="font-size:12px;color:var(--gray)">Bajo — cambio de CSS</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600">10</td>
+          <td style="font-weight:500">Verificar todos los eyebrows: 11px / 600 / 0.12em</td>
+          <td style="font-size:12px;color:var(--gray)">Toda la página</td>
+          <td><span class="badge badge-low">Bajo</span></td>
+          <td style="font-size:12px;color:var(--gray)">Muy bajo — verificación</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600">11</td>
+          <td style="font-weight:500">Footer: verificar especificaciones</td>
+          <td style="font-size:12px;color:var(--gray)">Footer</td>
+          <td><span class="badge badge-low">Bajo</span></td>
+          <td style="font-size:12px;color:var(--gray)">Muy bajo — verificación</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-card" style="margin-top:16px">
+      <div class="note-icon">💬</div>
+      <div class="note-text"><strong>Voseo — instancias a corregir:</strong><br>
+      1. "Gestionás miles de workers." → "Gestiona miles de workers."<br>
+      2. "Vos actúas" → "Tú actúas"<br>
+      3. "Agendá una demo →" → "Agenda una demo →"<br>
+      4. "¿Ya tenés acceso?" → "¿Ya tienes acceso?"<br>
+      5. "Iniciá sesión →" → "Inicia sesión →"
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+function copySpec(btn) {
+  const pre = btn.closest('.spec-block').querySelector('.spec-text');
+  const text = pre.textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copiado';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+  }).catch(() => { btn.textContent = 'Error'; setTimeout(() => { btn.textContent = 'Copiar'; }, 2000); });
+}
+
+const sections = document.querySelectorAll('.section');
+const navItems = document.querySelectorAll('.nav-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navItems.forEach(item => {
+        const href = item.getAttribute('href');
+        item.classList.toggle('active', href === '#' + entry.target.id);
+      });
+    }
+  });
+}, { threshold: 0.2 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
